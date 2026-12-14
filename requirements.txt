@@ -1,0 +1,11 @@
+# Third-party libraries imported by helper_functions.py, static_params.py and model_run.ipynb.
+# Lower bounds only where the code relies on a feature added in that version.
+numpy
+pandas>=2.0            # pd.options.mode.copy_on_write (notebook)
+pyarrow                # parquet reading (pyarrow.parquet)
+scipy
+statsmodels
+patsy
+scikit-learn>=1.0      # RandomForestRegressor(criterion="poisson")
+matplotlib>=3.4        # Colormap.copy() in the heatmap
+ipykernel              # Jupyter kernel to run model_run.ipynb (%autoreload, %matplotlib inline)
