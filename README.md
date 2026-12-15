@@ -66,7 +66,7 @@ The tree-model tuning steps are the slowest, at several minutes each.
   - Two-part model: count model x Gamma severity GLM ($ per death).
   - Tweedie GLM, with a `log(Expected_Amount)` offset.
 
-- **Metrics (train and test):** A/P, AIC (GLMs only), average log-likelihood per cell, Pearson dispersion, Poisson deviance per cell, Gini, and test A/P by segment with z-scores.
+- **Metrics (train and test):** A/P, AIC (GLMs only), average log-likelihood per cell, Pearson dispersion, Poisson deviance per cell, AUC, and test A/P by segment with z-scores.
 
 ## Outputs
 
