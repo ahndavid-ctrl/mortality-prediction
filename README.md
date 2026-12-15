@@ -1,9 +1,9 @@
 
 # mortality-prediction
 
-Applies predictive analytics to an actuarial mortality study: individual life mortality from the **ILEC 2009-2018** data (a collection of NAIC **VM-51** files), modeled as **actual-to-expected (A/E) against the 2015 VBT**.
+Applies predictive analytics to an actuarial mortality study: individual life mortality from the **ILEC 2009-2018** data (a collection of NAIC **VM-51** files).
 
-The pipeline reads the ILEC parquet, applies exclusions, derives rating fields and aggregates the records into model cells. It then fits interpretable GLMs and tree-based models on 2009-2016, scores them out of time on 2017-2018 and exports the cell-level predictions and coefficients.
+The pipeline reads the ILEC parquet, applies exclusions, derives rating fields and aggregates the records into model cells. It then fits interpretable GLMs and tree-based models on 2009-2015, scores them out of time on 2016-2018 and exports the cell-level predictions and coefficients.
 
 ## Scope
 
