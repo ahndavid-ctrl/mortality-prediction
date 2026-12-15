@@ -10,7 +10,7 @@ The pipeline reads the ILEC parquet, applies exclusions, derives rating fields a
 - Count basis: deaths vs 2015 VBT expected deaths (by policy).
 - Amount basis: claim dollars vs 2015 VBT expected claims (by amount).
 - Expected table: set in `static_params.EXPECTED_TABLE` (`2015VBT`, or `7580E`, `2001VBT`, `2008VBT`, `2008VBTLU`).
-- Train / test split: calendar based, train `Observation_Year` <= 2016 and test 2017-2018. 2018 is a partial year in this file, so test results are also shown by year.
+- Train / test split: calendar based, train `Observation_Year` <= 2015 and test 2016-2018. 2018 is a partial year in this file, so test results are also shown by year.
 
 ## Requirements
 
@@ -59,9 +59,8 @@ The tree-model tuning steps are the slowest, at several minutes each.
 
 - **Count:** every count model predicts an A/E factor, so predicted deaths = factor x `Expected_Deaths`.
   - Poisson GLM, with a `log(Expected_Deaths)` offset.
-  - Poisson GLM + interactions: face x attained age, class x duration and face x plan.
   - Negative Binomial GLM.
-  - Random Forest and Gradient Boosting: Poisson loss on the cell A/E, weighted by expected deaths, which makes them comparable with the GLMs. Hyperparameters are tuned on 2016 only (`tune_tree_model`).
+  - Random Forest and Gradient Boosting: Poisson loss on the cell A/E, weighted by expected deaths, which makes them comparable with the GLMs. Hyperparameters are tuned on 2015 only (`tune_tree_model`).
 
 - **Amount:**
   - Two-part model: count model x Gamma severity GLM ($ per death).
